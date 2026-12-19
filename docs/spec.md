@@ -43,7 +43,8 @@ Every letter also asks for US coordination with China and other AI-developing co
 | Congress | unitedstates/congress-legislators | DC office address, web contact form. Congress has no public member emails. |
 | Governors, state legislators, big-city mayors | openstates/people | 7,300 of 7,424 legislators have email (Dec 2026 build). About 300 current mayors. |
 | Districts | US Census geocoder | Layer names carry the Congress number and year; parser matches by suffix. |
-| Data centers | ringmast4r/global-data-center-map | About 3,000 existing US sites with city-level coordinates. No planned sites. |
+| Data centers | ringmast4r/global-data-center-map | About 3,000 existing US sites with city-level coordinates. |
+| Planned data centers | Georgeingebretsen/datacenter-opposition-tracker (CC BY 4.0) | 567 proposed or approved projects that met local opposition (Dec 2026 build), at jurisdiction-level coordinates. Projects without opposition are missing. |
 | Local officials | Cicero (paid, behind flag) | Free trial: 1,000 credits, one per lookup. |
 
 ## Postage
@@ -52,7 +53,7 @@ Prices live in `src/modules/delivery/core/postage.ts` with the date they were ch
 
 ## Open items
 
-1. **Planned data centers.** Current data has existing sites only, at city-level precision. Add FracTracker's tracker (existing, permitted and proposed) or PNNL's projected sites. Both need a download from hosts the build machine could not reach.
+1. **Planned data centers.** Planned sites come from the Data Center Opposition Tracker, so only contested projects are included. FracTracker's tracker (permitted and proposed, free for non-commercial use with credit) would widen coverage but has no download the build machine can reach. PNNL's projected sites are modelled, not real projects, so they are not used.
 2. **Cicero adapter is unverified.** The base URL and response fields follow public docs; check them with the first trial key and record the result here.
 3. **Congressional districts after January 3, 2027.** The Census layer is already the 120th Congress map. Until the new Congress is seated, members in states that redistricted may not match. Rebuild data after January 3.
 4. **More international recipients.** G7 and G20 presidencies and AI safety institutes network were left out because no verified postal channel was found. Verify before adding.

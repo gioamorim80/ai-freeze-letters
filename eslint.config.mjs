@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Downloaded data sources for scripts/build_data.py; not our code.
+    "raw/**",
   ]),
 ]);
 
