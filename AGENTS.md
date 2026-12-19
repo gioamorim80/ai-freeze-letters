@@ -52,6 +52,12 @@ Modular monolith, one Next.js app. Modules live in `src/modules/<name>/` and are
 - No statistics in letter text unless the source is cited in `docs/spec.md`.
 - Letters are written the way a person writes: plain, no hype, em-dashes sparingly.
 
+## Branch and merge rules (enforced)
+
+- `main` only changes through pull requests. Direct pushes, force pushes and branch deletion are blocked by GitHub rulesets.
+- A PR merges only when the `check` workflow passes and the code owner (@gioamorim80, see `.github/CODEOWNERS`) has approved it.
+- Agents never merge. `.claude/hooks/guard-main.mjs` blocks `gh pr merge`, merges through the API, pushes to `main` and force pushes. Open the PR and ask the owner.
+
 ## Change rules
 
 - One logical change per PR. Reproduce a bug with a failing test before fixing it.
