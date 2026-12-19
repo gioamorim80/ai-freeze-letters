@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Freeze Frontier AI: letters to everyone who can act
 
-## Getting Started
+A free web app that writes letters, in your own name, to your members of Congress, governor, state legislators and mayor, plus the AI safety caucus, the White House and cabinet, and international bodies. Every letter asks for:
 
-First, run the development server:
+1. An immediate legal freeze on frontier AI development at American labs.
+2. A complete ban on recursive self-improvement.
+3. Caps on data center capacity.
+
+Emails open in your own mail app, ready to send. Offices without a public email get a one-page printed letter to sign and mail. Nothing is sent for you, and your name and email never leave your browser.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+GEO_FAKE=true npm run dev   # offline demo, every address resolves to Trenton, NJ
+npm run dev                 # real address lookup
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contribute
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Read [AGENTS.md](AGENTS.md) first (it applies to people and AI agents alike), then [docs/spec.md](docs/spec.md) for what's built and the open items. `npm run check` must pass before a pull request.
 
-## Learn More
+## Data credits
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[congress-legislators](https://github.com/unitedstates/congress-legislators), [Open States](https://github.com/openstates/people), [US Census Geocoder](https://geocoding.geo.census.gov/), [Global Data Center Map](https://github.com/ringmast4r/global-data-center-map).
