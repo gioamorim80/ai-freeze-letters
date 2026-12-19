@@ -79,6 +79,38 @@ def first_office(person: dict, prefer: str) -> dict | None:
     return next((o for o in offices if o.get("address")), None)
 
 
+def governor_office_fallback(executive_dir: Path, code: str) -> dict | None:
+    """
+    When a new governor has taken office but the source has not added them yet, address the
+    office instead of the person: the governor's mailing address does not change with the holder.
+    Uses the most recent governor record's office address and drops its personal email.
+    """
+    if not executive_dir.exists():
+        return None
+    latest = None
+    for f in executive_dir.glob("*.yml"):
+        p = yaml.safe_load(f.read_text())
+        for r in p.get("roles", []):
+            if r.get("type") == "governor" and (latest is None or str(r.get("start_date", "")) > latest[0]):
+                latest = (str(r.get("start_date", "")), p)
+    if latest is None:
+        return None
+    office = first_office(latest[1], "capitol")
+    if not office:
+        return None
+    person = latest[1]["name"]
+    # Office addresses sometimes start with the former holder's name; drop those lines.
+    lines = [ln for ln in split_address(office["address"]) if person not in ln and not ln.startswith("Governor ")]
+    return {
+        "id": f"os-governor-office-{code.lower()}",
+        "name": "",
+        "lastName": "",
+        "email": None,
+        "postal": lines,
+        "office": "governor",
+    }
+
+
 def build_states(raw: Path) -> dict[str, dict]:
     """State legislators, governors and big-city mayors, one file per state."""
     base = raw / "openstates-people/data"
@@ -124,6 +156,10 @@ def build_states(raw: Path) -> dict[str, dict]:
                         continue
                     rec.update(place=places.get(role.get("jurisdiction"), ""))
                     bucket["mayors"].append(rec)
+        if not bucket["executives"]:
+            fallback = governor_office_fallback(sdir / "executive", code)
+            if fallback:
+                bucket["executives"].append(fallback)
         states[code] = bucket
     return states
 

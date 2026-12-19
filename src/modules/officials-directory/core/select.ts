@@ -51,9 +51,24 @@ function stateToRecipient(p: StateRecord, role: string, salutation: string, grou
     group,
     relationship: "constituent",
     email: p.email ?? undefined,
-    postal: p.postal ? [`The Honorable ${p.name}`, ...p.postal] : undefined,
+    postal: p.postal ? [p.name ? `The Honorable ${p.name}` : role, ...p.postal] : undefined,
   };
 }
+
+/**
+ * Governors, or DC's mayor. A record without a name is the office itself (the source has not
+ * caught up with a new governor yet), so the letter is addressed by title.
+ */
+function executiveRecipient(g: StateRecord, state: string): Recipient {
+  const dc = state === "DC";
+  const title = dc ? "Mayor" : "Governor";
+  const role = dc ? "Mayor of the District of Columbia" : `Governor of ${stateName(state)}`;
+  const r = stateToRecipient(g, role, g.lastName ? `${title} ${g.lastName}` : title, "state");
+  return g.name ? r : { ...r, name: `The ${role}` };
+}
+
+/** DC Council members elected citywide; Census returns no DC ward, so ward members are not matched. */
+const DC_CITYWIDE_SEATS = new Set(["At-Large", "Chairman"]);
 
 /** Lower chambers go by different names; use a neutral title that is right everywhere. */
 function legislatorTitle(p: StateRecord, state: string): { role: string; salutation: string } {
@@ -80,8 +95,15 @@ export function selectRecipients(d: Districts, federal: FederalRecord[], bucket:
   }
 
   if (bucket) {
-    for (const g of bucket.executives) add(stateToRecipient(g, `Governor of ${stateName(d.state)}`, `Governor ${g.lastName}`, "state"));
+    for (const g of bucket.executives) add(executiveRecipient(g, d.state));
     for (const p of bucket.legislators) {
+      if (d.state === "DC") {
+        if (p.district && DC_CITYWIDE_SEATS.has(p.district)) {
+          const seat = p.district === "Chairman" ? "Chair" : "At-Large Member";
+          add(stateToRecipient(p, `DC Council ${seat}`, `Councilmember ${p.lastName}`, "state"));
+        }
+        continue;
+      }
       const upperMatch = (p.chamber === "upper" || p.chamber === "legislature") && p.district === d.stateUpperDistrict;
       const lowerMatch = p.chamber === "lower" && p.district === d.stateLowerDistrict;
       if (upperMatch || lowerMatch) {

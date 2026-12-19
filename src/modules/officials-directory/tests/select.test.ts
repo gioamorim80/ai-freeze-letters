@@ -65,3 +65,31 @@ describe("normalizePlace", () => {
     expect(normalizePlace("Woodbridge Township")).toBe(normalizePlace("Woodbridge"));
   });
 });
+
+describe("executives and DC", () => {
+  it("writes to the governor's office by title when the source has no current governor", async () => {
+    const ak = (await import("../data/states/AK.json")).default as StateBucket;
+    const juneau: Districts = { ...trenton, state: "AK", congressionalDistrict: 0, stateUpperDistrict: "B", stateLowerDistrict: "4", placeNames: [] };
+    const gov = selectRecipients(juneau, federal as FederalRecord[], ak).find((r) => r.role === "Governor of Alaska")!;
+    expect(gov.name).toBe("The Governor of Alaska");
+    expect(gov.salutation).toBe("Governor");
+    expect(gov.postal?.[0]).toBe("Governor of Alaska");
+    expect(gov.email).toBeUndefined();
+  });
+
+  it("keeps the named governor when the source has one", () => {
+    const gov = selectRecipients(trenton, federal as FederalRecord[], nj as StateBucket).find((r) => r.role === "Governor of New Jersey")!;
+    expect(gov.salutation).toMatch(/^Governor \S+/);
+  });
+
+  it("calls DC's executive the mayor and adds only the citywide Council seats", async () => {
+    const dcData = (await import("../data/states/DC.json")).default as StateBucket;
+    const dc: Districts = { ...trenton, state: "DC", congressionalDistrict: 0, stateUpperDistrict: null, stateLowerDistrict: null, placeNames: ["Washington"] };
+    const list = selectRecipients(dc, federal as FederalRecord[], dcData);
+    expect(list.some((r) => r.role === "Mayor of the District of Columbia" && r.salutation.startsWith("Mayor "))).toBe(true);
+    expect(list.some((r) => r.role.startsWith("Governor"))).toBe(false);
+    const council = list.filter((r) => r.role.startsWith("DC Council"));
+    expect(council.length).toBeGreaterThanOrEqual(5);
+    expect(council.every((r) => !/Ward/.test(r.role))).toBe(true);
+  });
+});
