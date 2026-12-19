@@ -81,9 +81,10 @@ curl -sO https://raw.githubusercontent.com/unitedstates/congress-legislators/mai
 git clone --depth 1 --filter=blob:none --sparse https://github.com/openstates/people openstates-people
 (cd openstates-people && git sparse-checkout set data)
 git clone --depth 1 https://github.com/ringmast4r/global-data-center-map dcmap
+git clone --depth 1 https://github.com/Georgeingebretsen/datacenter-opposition-tracker dc-opposition
 cd .. && pip install pyyaml && npm run data
 ```
 
 `.github/workflows/refresh-data.yml` runs this rebuild monthly (or on demand from the Actions tab) and opens a PR when the data changed; it never merges. For it to open PRs, the repo setting "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General) must be on.
 
-`raw/` is git-ignored. Curated recipients (executive branch, international, caucus) are in `src/modules/officials-directory/core/curated.ts` and are reviewed by hand.
+`raw/` is git-ignored. Planned data center sites come from the opposition tracker's `site/data/fights.json` (CC BY 4.0, credit in README). Curated recipients (executive branch, international, caucus) are in `src/modules/officials-directory/core/curated.ts` and are reviewed by hand.

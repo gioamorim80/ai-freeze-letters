@@ -29,6 +29,8 @@ jobs:
           git clone --depth 1 --filter=blob:none --sparse https://github.com/openstates/people openstates-people
           (cd openstates-people && git sparse-checkout set data)
           git clone --depth 1 https://github.com/ringmast4r/global-data-center-map dcmap
+          git clone --depth 1 https://github.com/Georgeingebretsen/datacenter-opposition-tracker dc-opposition
+          test -f dc-opposition/site/data/fights.json
 
       - name: Rebuild snapshots
         run: python3 scripts/build_data.py --raw ./raw

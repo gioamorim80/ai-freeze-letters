@@ -30,6 +30,12 @@ describe("datacenters", () => {
     expect(r.nearestMiles).toBeNull();
   });
 
+  it("counts planned sites from the opposition tracker in the shipped data (South Brunswick, NJ)", () => {
+    const r = nearbySites(40.382, -74.53);
+    expect(r.plannedCount).toBeGreaterThan(0);
+    expect(r.count).toBeGreaterThanOrEqual(r.plannedCount);
+  });
+
   it("finds real sites near a known data center hub (Ashburn, VA)", () => {
     expect(nearbySites(39.0438, -77.4874).count).toBeGreaterThan(0);
   });

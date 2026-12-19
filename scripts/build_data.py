@@ -4,6 +4,8 @@ Sources (all free, all on GitHub so the build runs anywhere GitHub is reachable)
   - unitedstates/congress-legislators  legislators-current.yaml  (Congress, DC offices, contact forms)
   - openstates/people                  data/<state>/{legislature,executive,municipalities}
   - ringmast4r/global-data-center-map  datacenters.geojson     (existing sites, city-level coordinates)
+  - Georgeingebretsen/datacenter-opposition-tracker  site/data/fights.json  (CC BY 4.0;
+      proposed and approved projects that met local opposition, jurisdiction-level coordinates)
 
 Usage:
   python scripts/build_data.py --raw /path/to/raw
@@ -149,6 +151,60 @@ def build_datacenters(raw: Path) -> list[dict]:
     return out
 
 
+# Fights whose project is no longer going ahead; those sites are not counted as planned.
+GONE_STATUSES = {
+    "cancelled", "dead", "defeated", "withdrawn", "denied", "relocated", "died",
+    "died-sine-die", "died-in-committee", "failed", "expired", "superseded",
+}
+NOT_DATACENTER = re.compile(r"crypto|bitcoin|cryptocurrency|mining", re.I)
+
+
+def norm(text: str) -> str:
+    """Lowercase letters only, so 'QTS Data Centers' and 'qts data centers' dedupe."""
+    return re.sub(r"[^a-z]", "", (text or "").lower())
+
+
+def build_planned_sites(raw: Path, existing: list[dict]) -> list[dict]:
+    """
+    Planned sites from the Data Center Opposition Tracker: local fights tied to a named
+    project, company or capacity, minus projects that were cancelled or are crypto mines.
+    Coordinates are the jurisdiction's, so distances are approximate.
+    """
+    path = raw / "dc-opposition/site/data/fights.json"
+    if not path.exists():
+        return []
+    seen = {(norm(s["city"]), s["state"], norm(s["operator"])) for s in existing}
+    out = []
+    for f in json.loads(path.read_text()):
+        if f.get("scope") != "local" or f.get("lat") is None or f.get("lng") is None:
+            continue
+        if not (f.get("project_name") or f.get("company") or f.get("hyperscaler") or f.get("megawatts")):
+            continue
+        if f.get("status") in GONE_STATUSES or "project_withdrawal" in (f.get("action_type") or []):
+            continue
+        if NOT_DATACENTER.search(f.get("summary") or ""):
+            continue
+        # Jurisdiction names sometimes carry a note in parentheses; keep the place name only.
+        city = re.split(r"\s*\(", f.get("jurisdiction") or "")[0].strip()
+        operator = f.get("company") or f.get("hyperscaler") or ""
+        key = (norm(city), f.get("state", ""), norm(operator))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(
+            {
+                "name": f.get("project_name") or "",
+                "operator": operator,
+                "city": city,
+                "state": f.get("state", ""),
+                "lat": round(float(f["lat"]), 4),
+                "lon": round(float(f["lng"]), 4),
+                "status": "planned",
+            }
+        )
+    return out
+
+
 def main() -> None:
     """Write every snapshot plus a manifest with counts and the build date."""
     ap = argparse.ArgumentParser()
@@ -162,7 +218,9 @@ def main() -> None:
     for code, bucket in states.items():
         (OFFICIALS_DATA / "states" / f"{code}.json").write_text(json.dumps(bucket, separators=(",", ":")))
 
-    sites = build_datacenters(raw)
+    existing_sites = build_datacenters(raw)
+    planned_sites = build_planned_sites(raw, existing_sites)
+    sites = existing_sites + planned_sites
     (DATACENTER_DATA / "us-sites.json").write_text(json.dumps(sites, separators=(",", ":")))
 
     manifest = {
@@ -173,6 +231,7 @@ def main() -> None:
         "governors": sum(len(b["executives"]) for b in states.values()),
         "mayors": sum(len(b["mayors"]) for b in states.values()),
         "datacenterSites": len(sites),
+        "datacenterSitesPlanned": len(planned_sites),
     }
     (OFFICIALS_DATA / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(json.dumps(manifest, indent=2))
