@@ -53,7 +53,10 @@ button, .primary { font: inherit; cursor: pointer; }
 .letter { font-family: var(--serif); font-size: 16px; border-left: 1px solid var(--accent); padding-left: 16px; margin-top: 6px; }
 .letter p { margin: 0 0 12px; }
 
-.colophon { margin-top: 64px; border-top: 1px solid var(--ink); padding-top: 14px; font-size: 13px; color: var(--muted); }
+.privacy { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; margin: 0 0 36px; }
+.privacy h2 { border-top: none; padding-top: 0; margin: 0 0 6px; font-size: 20px; }
+.privacy p { margin: 0 0 8px; font-size: 15px; }
+.privacy p:last-child { color: var(--muted); font-size: 13px; margin-bottom: 0; }
 
 @media (max-width: 560px) {
   .row { grid-template-columns: 1fr 1fr; }

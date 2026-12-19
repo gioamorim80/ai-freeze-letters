@@ -22,17 +22,19 @@ export default function Home() {
           get a printed letter you sign and mail.
         </p>
       </header>
+      <section className="privacy" aria-label="Privacy">
+        <h2>We don&apos;t collect your data</h2>
+        <p>
+          This is not a sign-up and not a mailing list. There are no accounts and nothing is saved. Your name and
+          email stay in your browser. Only your street address passes through our server, on its way to the US Census
+          geocoder to find your districts, and this app does not store or log it.
+        </p>
+        <p>
+          Sources: congress-legislators, Open States, US Census geocoder, Global Data Center Map, Data Center
+          Opposition Tracker. Data built on the date in the project manifest.
+        </p>
+      </section>
       <Writer />
-      <footer className="colophon">
-        <p>
-          Your name and email stay in your browser. Only your street address is sent to the US Census geocoder to
-          find your districts, and it is not stored.
-        </p>
-        <p>
-          Sources: congress-legislators, Open States, Census geocoder, Global Data Center Map. Data built on the date
-          in the project manifest.
-        </p>
-      </footer>
     </main>
   );
 }
