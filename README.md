@@ -22,6 +22,8 @@ Open http://localhost:3000.
 
 Read [AGENTS.md](AGENTS.md) first (it applies to people and AI agents alike), then [docs/spec.md](docs/spec.md) for what's built and the open items. `npm run check` must pass before a pull request.
 
+Adapting this to another country? See [docs/FORKING.md](docs/FORKING.md).
+
 ## Data credits
 
 [congress-legislators](https://github.com/unitedstates/congress-legislators), [Open States](https://github.com/openstates/people), [US Census Geocoder](https://geocoding.geo.census.gov/), [Global Data Center Map](https://github.com/ringmast4r/global-data-center-map).
