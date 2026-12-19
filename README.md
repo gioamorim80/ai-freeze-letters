@@ -1,5 +1,7 @@
 # Freeze Frontier AI: letters to everyone who can act
 
+**Use it now: https://ai-freeze-letters.vercel.app**
+
 A free web app that writes letters, in your own name, to your members of Congress, governor, state legislators and mayor, plus the AI safety caucus, the White House and cabinet, and international bodies. Every letter asks for:
 
 1. An immediate legal freeze on frontier AI development at American labs.
@@ -8,7 +10,9 @@ A free web app that writes letters, in your own name, to your members of Congres
 
 Emails open in your own mail app, ready to send. Offices without a public email get a one-page printed letter to sign and mail. Nothing is sent for you, and your name and email never leave your browser.
 
-## Run it
+## Run it locally
+
+To work on the code, run your own copy on your computer:
 
 ```bash
 npm install
@@ -16,7 +20,7 @@ GEO_FAKE=true npm run dev   # offline demo, every address resolves to Trenton, N
 npm run dev                 # real address lookup
 ```
 
-Open http://localhost:3000.
+Then open http://localhost:3000 in your browser. This address only works on the computer running the app; to share the tool, use the live link above.
 
 ## Contribute
 
