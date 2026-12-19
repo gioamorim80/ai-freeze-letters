@@ -6,7 +6,7 @@
  */
 import { useMemo, useState } from "react";
 import { composeLetter, letterAsText, type Letter, type Sender } from "@/modules/letters";
-import { channelFor, mailtoHref } from "@/modules/delivery";
+import { channelFor, estimatePostage, formatDollars, groupByPriority, mailtoHref, stampFor, STAMP_PRICES } from "@/modules/delivery";
 import { listStatements } from "@/modules/petitions";
 import type { Recipient } from "@/modules/officials-directory";
 import type { NearbyResult } from "@/modules/datacenters";
@@ -35,6 +35,8 @@ export default function Writer() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<string | null>(null);
+  // Printed letters the user chose to skip (all are selected by default).
+  const [skipped, setSkipped] = useState<Set<string>>(new Set());
 
   const letters = useMemo(() => {
     if (!packet) return new Map<string, Letter>();
@@ -44,6 +46,16 @@ export default function Writer() {
 
   const emailRecipients = packet?.recipients.filter((r) => channelFor(r) === "email") ?? [];
   const printRecipients = packet?.recipients.filter((r) => channelFor(r) === "print") ?? [];
+  const printGroups = groupByPriority(printRecipients);
+  const selectedPrint = printRecipients.filter((r) => !skipped.has(r.id));
+  const postage = estimatePostage(selectedPrint);
+
+  /** Toggle one letter, or a whole group when several ids are passed. */
+  const toggle = (ids: string[], include: boolean) => {
+    const next = new Set(skipped);
+    ids.forEach((id) => (include ? next.delete(id) : next.add(id)));
+    setSkipped(next);
+  };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -59,6 +71,7 @@ export default function Writer() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? "Lookup failed.");
       setPacket(json as Packet);
+      setSkipped(new Set());
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -137,34 +150,67 @@ export default function Writer() {
           <h2>2. Print, sign and mail <span className="count">{printRecipients.length}</span></h2>
           <p className="note">
             These offices do not publish an email address. Print the letters (one per page, address at the top), sign
-            each one, and mail it. Most need a standard stamp; the OECD letter goes to France and needs international
-            postage.
+            each one, and mail it. They are listed in order of priority: if stamps add up, uncheck from the bottom.
+            A Forever stamp is {formatDollars(STAMP_PRICES.forever)} and covers any letter inside the US, including the
+            UN in New York; Forever stamps you already own still work. Letters abroad need a Global Forever stamp (
+            {formatDollars(STAMP_PRICES.global)}).
           </p>
-          <button className="primary" onClick={() => window.print()}>
-            Print all {printRecipients.length} letters
-          </button>
-          <ul className="list">
-            {printRecipients.map((r) => (
-              <li key={r.id}>
-                <div className="who">
-                  <span className="tag">{GROUP_LABEL[r.group]}</span>
-                  <strong>{r.name}</strong>
-                  <span>{r.role}</span>
-                </div>
-                <div className="actions">
-                  <button className="link" onClick={() => setOpen(open === r.id ? null : r.id)}>
-                    {open === r.id ? "Hide letter" : "Read letter"}
-                  </button>
-                  {r.contactForm && (
-                    <a className="link" href={r.contactForm} target="_blank" rel="noreferrer">
-                      Also send online
-                    </a>
-                  )}
-                </div>
-                {open === r.id && <LetterView letter={letters.get(r.id)!} />}
-              </li>
-            ))}
-          </ul>
+          {printGroups.map(({ group, items }) => {
+            const groupCost = estimatePostage(items);
+            const allOn = items.every((r) => !skipped.has(r.id));
+            return (
+              <div key={group} className="print-group">
+                <label className="group-head">
+                  <input
+                    type="checkbox"
+                    checked={allOn}
+                    onChange={(e) => toggle(items.map((r) => r.id), e.target.checked)}
+                  />
+                  <span className="group-name">{GROUP_LABEL[group as Recipient["group"]] ?? group}</span>
+                  <span className="group-cost">
+                    {items.length} letter{items.length === 1 ? "" : "s"} · {formatDollars(groupCost.dollars)}
+                  </span>
+                </label>
+                <ul className="list">
+                  {items.map((r) => (
+                    <li key={r.id} className={skipped.has(r.id) ? "skipped" : ""}>
+                      <label className="who pick">
+                        <input type="checkbox" checked={!skipped.has(r.id)} onChange={(e) => toggle([r.id], e.target.checked)} />
+                        <span>
+                          <strong>{r.name}</strong>
+                          <span>
+                            {r.role} · {stampFor(r) === "global" ? `Global stamp ${formatDollars(STAMP_PRICES.global)}` : `Forever stamp ${formatDollars(STAMP_PRICES.forever)}`}
+                          </span>
+                        </span>
+                      </label>
+                      <div className="actions">
+                        <button className="link" onClick={() => setOpen(open === r.id ? null : r.id)}>
+                          {open === r.id ? "Hide letter" : "Read letter"}
+                        </button>
+                        {r.contactForm && (
+                          <a className="link" href={r.contactForm} target="_blank" rel="noreferrer">
+                            Also send online
+                          </a>
+                        )}
+                      </div>
+                      {open === r.id && <LetterView letter={letters.get(r.id)!} />}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+          <div className="postage-total">
+            <p>
+              <strong>{postage.letters}</strong> of {printRecipients.length} letters selected ·{" "}
+              {postage.forever} Forever stamp{postage.forever === 1 ? "" : "s"}
+              {postage.global > 0 && ` + ${postage.global} Global stamp${postage.global === 1 ? "" : "s"}`} ·{" "}
+              <strong>{formatDollars(postage.dollars)}</strong> in postage
+            </p>
+            <button className="primary" disabled={postage.letters === 0} onClick={() => window.print()}>
+              Print {postage.letters} selected letter{postage.letters === 1 ? "" : "s"}
+            </button>
+          </div>
 
           <h2>3. Add your name</h2>
           <p className="note">Public statements you can sign yourself. We never sign for you.</p>
@@ -186,7 +232,7 @@ export default function Writer() {
           </ul>
 
           <div className="print-only">
-            {printRecipients.map((r) => (
+            {groupByPriority(selectedPrint).flatMap((g) => g.items).map((r) => (
               <article key={r.id} className="printed">
                 <div className="from">{letters.get(r.id)!.signature.slice(0, 3).map((x) => <div key={x}>{x}</div>)}</div>
                 <div className="date">{new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</div>
