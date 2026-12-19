@@ -30,6 +30,8 @@ Every letter also asks for US coordination with China and other AI-developing co
 - Every letter SHALL contain the three demands and the international coordination paragraph.
 - WHEN at least one data center site is within 10 miles THE SYSTEM SHALL add the local-impact paragraph; otherwise it SHALL NOT.
 - Each printed letter SHALL fit on one US Letter page.
+- Printed letters SHALL be grouped in priority order (Congress, state, local, caucus, White House and cabinet, international), each selectable, all selected by default.
+- THE SYSTEM SHALL show the stamp count and postage cost per group and for the selection (Forever stamp for US addresses, Global Forever stamp abroad), and SHALL print only the selected letters.
 - The server SHALL NOT receive the sender's name or email, and SHALL NOT log the address.
 - WHEN the address does not match THE SYSTEM SHALL say so and ask the user to check it; WHEN the geocoder is down it SHALL say the service is not responding.
 - THE SYSTEM SHALL NOT send, submit or sign anything on the user's behalf.
@@ -43,6 +45,10 @@ Every letter also asks for US coordination with China and other AI-developing co
 | Districts | US Census geocoder | Layer names carry the Congress number and year; parser matches by suffix. |
 | Data centers | ringmast4r/global-data-center-map | About 3,000 existing US sites with city-level coordinates. No planned sites. |
 | Local officials | Cicero (paid, behind flag) | Free trial: 1,000 credits, one per lookup. |
+
+## Postage
+
+Prices live in `src/modules/delivery/core/postage.ts` with the date they were checked: Forever stamp $0.82 (USPS, from July 12, 2026), Global Forever $1.75 (USPS store). Update them when USPS changes rates.
 
 ## Open items
 

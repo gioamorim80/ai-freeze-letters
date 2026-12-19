@@ -61,6 +61,19 @@ button, .primary { font: inherit; cursor: pointer; }
   .list li { grid-template-columns: 1fr; }
 }
 
+.print-group { margin-top: 22px; }
+.group-head { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--ink); padding-bottom: 6px; cursor: pointer; }
+.group-name { text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; color: var(--accent); font-weight: 600; }
+.group-cost { margin-left: auto; font-size: 14px; color: var(--muted); }
+.print-group .list { margin-top: 0; }
+.print-group .list li:last-child { border-bottom: none; }
+.pick { grid-template-columns: auto 1fr; display: grid; gap: 10px; align-items: start; cursor: pointer; }
+.pick > span { display: grid; gap: 2px; }
+.list li.skipped .pick strong { color: var(--muted); text-decoration: line-through; }
+input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; margin-top: 3px; }
+.postage-total { border-top: 1px solid var(--ink); margin-top: 18px; padding-top: 12px; display: grid; gap: 10px; }
+.postage-total p { margin: 0; }
+
 .print-only { display: none; }
 
 @media print {
