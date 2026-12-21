@@ -27,16 +27,44 @@ export default function Home() {
       <section className="privacy" aria-label="Privacy">
         <h2>We don&apos;t collect your data</h2>
         <p>
-          This is not a sign-up and not a mailing list. There are no accounts and nothing is saved. Your name and
-          email stay in your browser. Only your street address passes through our server, on its way to the US Census
-          geocoder to find your districts, and this app does not store or log it.
-        </p>
-        <p>
-          Sources: congress-legislators, Open States, US Census geocoder, Global Data Center Map, Data Center
-          Opposition Tracker. Lists of officials and data centers last updated {formatLongDate(dataUpdatedOn())}.
+          There are no accounts and nothing is saved. Your name and email never leave your browser. Your street
+          address goes to the US Census Bureau&apos;s geocoder to find your districts; our code doesn&apos;t store or
+          log it. Like any website, our host, Vercel, records basic visit data such as IP addresses.
         </p>
       </section>
       <Writer />
+      <footer className="about" aria-label="About and legal">
+        <h2>About and legal</h2>
+        <p>
+          Send letters only in your own name. Each letter is yours: read it and edit anything before you send.
+          Officials change and our lists can be out of date, so check the name and address before you mail a
+          letter. Postage is an estimate.
+        </p>
+        <p>
+          Not affiliated with or endorsed by any government office, the Census Bureau, the Future of Life Institute,
+          or the projects whose data we use. Lists of officials and data centers last updated{" "}
+          {formatLongDate(dataUpdatedOn())}.
+        </p>
+        <p>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>
+        <p>
+          Members of Congress from{" "}
+          <a href="https://github.com/unitedstates/congress-legislators">congress-legislators</a>. State officials
+          and mayors from <a href="https://github.com/openstates/people">Open States</a>. Data centers (c) Ringmast4r
+          -{" "}
+          <a href="https://github.com/Ringmast4r/Global-Data-Center-Map">Global-Data-Center-Map</a>. Planned data
+          centers from the{" "}
+          <a href="https://github.com/Georgeingebretsen/datacenter-opposition-tracker">
+            Data Center Opposition Tracker
+          </a>{" "}
+          by Cam Acosta and George Ingebretsen, under{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; we keep only local, named projects
+          that are still going ahead.
+        </p>
+        <p>
+          Free and open source under the MIT license, provided as is with no warranty.{" "}
+          <a href="https://github.com/gioamorim80/ai-freeze-letters">Code on GitHub</a>.
+        </p>
+      </footer>
     </main>
   );
 }
