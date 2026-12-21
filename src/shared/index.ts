@@ -59,3 +59,10 @@ export async function resilientFetch(url: string, opts: FetchOptions, init: Requ
   }
   throw new UpstreamError(opts.service, lastError);
 }
+
+/** Formats a YYYY-MM-DD date as "December 19, 2026", read as a calendar date with no time zone shift. */
+export function formatLongDate(isoDate: string): string {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  if (!y || !m || !d) return isoDate;
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}

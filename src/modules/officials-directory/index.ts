@@ -6,12 +6,18 @@ import { flags, log } from "@/shared";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import federalData from "./data/federal.json";
+import manifest from "./data/manifest.json";
 import { ciceroLocalOfficials } from "./adapters/cicero";
 import { selectRecipients } from "./core/select";
 import type { Districts, FederalRecord, LocalOfficialsSource, Recipient, StateBucket } from "./core/types";
 
 export type { Recipient, RecipientGroup, Districts, LocalOfficialsSource } from "./core/types";
 export { selectRecipients, normalizePlace, stateName } from "./core/select";
+
+/** Date the officials and data center snapshots were last rebuilt, as YYYY-MM-DD. */
+export function dataUpdatedOn(): string {
+  return manifest.builtOn;
+}
 
 let localSource: LocalOfficialsSource = ciceroLocalOfficials;
 
