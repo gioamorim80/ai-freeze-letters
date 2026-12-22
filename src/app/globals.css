@@ -102,3 +102,13 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 .kind legend { font-family: var(--serif); font-size: 20px; padding: 0; margin-bottom: 8px; }
 .kind label { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; font-size: 15px; cursor: pointer; }
 .kind input { margin-top: 4px; accent-color: var(--accent); }
+
+.why { margin: 0 0 36px; }
+.why h2 { border-top: none; padding-top: 0; margin: 0 0 8px; }
+.why-lead { font-size: 17px; margin: 0 0 12px; }
+.why-item { border-top: 1px solid var(--rule); padding: 10px 0; }
+.why-item:last-child { border-bottom: 1px solid var(--rule); }
+.why-item summary { font-family: var(--serif); font-size: 18px; cursor: pointer; list-style-position: outside; }
+.why-item summary::marker { color: var(--accent); }
+.why-item p { font-size: 15px; margin: 10px 0 0; }
+@media print { .why { display: none; } }

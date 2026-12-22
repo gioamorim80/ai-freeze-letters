@@ -74,3 +74,7 @@ Behind `FEATURE_FOLLOW_UP_LETTER` (on unless set to `false`). The writer offers 
 - California SB 53: https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/
 - New York RAISE Act: https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027
 - International verification (IAEA-style inspections): https://www.rand.org/pubs/working_papers/WRA4077-1.html
+
+## Why this matters (explainer)
+
+Behind `FEATURE_WHY_THIS_MATTERS` (on unless set to `false`). Six short questions above the form, each with linked sources, read December 21, 2026. The draft and review notes live in the "Why this matters" doc; update both together.
