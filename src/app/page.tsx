@@ -1,5 +1,5 @@
 import { dataUpdatedOn } from "@/modules/officials-directory";
-import { formatLongDate } from "@/shared";
+import { flags, formatLongDate } from "@/shared";
 import Writer from "./writer";
 
 /** Landing page: what this is, then the writer. */
@@ -32,7 +32,7 @@ export default function Home() {
           log it. Like any website, our host, Vercel, records basic visit data such as IP addresses.
         </p>
       </section>
-      <Writer />
+      <Writer followUpEnabled={flags.followUpLetter()} />
       <footer className="about" aria-label="About and legal">
         <h2>About and legal</h2>
         <p>

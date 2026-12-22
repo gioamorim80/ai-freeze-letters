@@ -34,3 +34,6 @@ export interface Letter {
   closing: string;
   signature: string[];
 }
+
+/** Which letter to write: the first broad ask, or the follow-up with specific steps. */
+export type LetterKind = "first" | "follow-up";
