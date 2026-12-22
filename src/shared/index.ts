@@ -15,6 +15,8 @@ export function log(module: string, level: LogLevel, event: string, fields: Reco
 
 /** Feature flags read from env. Names describe behaviour so a later reader knows what they switch. */
 export const flags = {
+  /** Offer the second-wave follow-up letter beside the first. On unless set to "false". */
+  followUpLetter: (): boolean => process.env.FEATURE_FOLLOW_UP_LETTER !== "false",
   /** Look up city/county officials through Cicero. Needs CICERO_API_KEY (free trial credits work). */
   localOfficialsLookup: (): boolean =>
     process.env.FEATURE_LOCAL_OFFICIALS_LOOKUP === "true" && Boolean(process.env.CICERO_API_KEY),

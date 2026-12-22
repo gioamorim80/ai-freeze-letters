@@ -64,3 +64,13 @@ Prices live in `src/modules/delivery/core/postage.ts` with the date they were ch
 ## Out of scope for v1
 
 User accounts, storing any user data, sending email from the server, non-US users.
+
+## Follow-up letter (second wave)
+
+Behind `FEATURE_FOLLOW_UP_LETTER` (on unless set to `false`). The writer offers "First letter" or "Follow-up letter". The follow-up lists specific steps for each kind of office and always restates that the freeze and the ban on recursive self-improvement still stand. Sources for the steps, read December 19, 2026:
+
+- Chip Security Act (H.R. 3447): https://www.cbo.gov/publication/62310
+- AI Whistleblower Protection Act: https://www.coons.senate.gov/news/press-releases/senators-coons-grassley-introduce-ai-whistleblower-protection-act
+- California SB 53: https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/
+- New York RAISE Act: https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027
+- International verification (IAEA-style inspections): https://www.rand.org/pubs/working_papers/WRA4077-1.html
