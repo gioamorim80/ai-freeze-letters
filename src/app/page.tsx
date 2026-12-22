@@ -1,4 +1,5 @@
-import { flags } from "@/shared";
+import { dataUpdatedOn } from "@/modules/officials-directory";
+import { flags, formatLongDate } from "@/shared";
 import Writer from "./writer";
 
 /** Landing page: what this is, then the writer. */
@@ -32,7 +33,7 @@ export default function Home() {
         </p>
         <p>
           Sources: congress-legislators, Open States, US Census geocoder, Global Data Center Map, Data Center
-          Opposition Tracker. Data built on the date in the project manifest.
+          Opposition Tracker. Lists of officials and data centers last updated {formatLongDate(dataUpdatedOn())}.
         </p>
       </section>
       <Writer followUpEnabled={flags.followUpLetter()} />

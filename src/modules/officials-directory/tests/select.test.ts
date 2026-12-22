@@ -93,3 +93,10 @@ describe("executives and DC", () => {
     expect(council.every((r) => !/Ward/.test(r.role))).toBe(true);
   });
 });
+
+describe("dataUpdatedOn", () => {
+  it("reports the snapshot build date from the manifest", async () => {
+    const { dataUpdatedOn } = await import("../index");
+    expect(dataUpdatedOn()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});
