@@ -5,7 +5,7 @@
  * in the browser and hands each one to the right channel. Wiring only; content lives in modules.
  */
 import { useMemo, useState } from "react";
-import { composeLetter, letterAsText, type Letter, type Sender } from "@/modules/letters";
+import { composeLetter, letterAsText, type Letter, type LetterKind, type Sender } from "@/modules/letters";
 import { channelFor, estimatePostage, formatDollars, groupByPriority, mailtoHref, stampFor, STAMP_PRICES } from "@/modules/delivery";
 import { listStatements } from "@/modules/petitions";
 import type { Recipient } from "@/modules/officials-directory";
@@ -28,7 +28,8 @@ const GROUP_LABEL: Record<Recipient["group"], string> = {
   international: "International",
 };
 
-export default function Writer() {
+export default function Writer({ followUpEnabled = false }: { followUpEnabled?: boolean }) {
+  const [kind, setKind] = useState<LetterKind>("first");
   const [sender, setSender] = useState<Sender>(EMPTY);
   const [packet, setPacket] = useState<Packet | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -41,8 +42,8 @@ export default function Writer() {
   const letters = useMemo(() => {
     if (!packet) return new Map<string, Letter>();
     const dc = packet.datacenters.count > 0 ? packet.datacenters : null;
-    return new Map(packet.recipients.map((r) => [r.id, composeLetter(r, sender, packet.location.stateName, dc)]));
-  }, [packet, sender]);
+    return new Map(packet.recipients.map((r) => [r.id, composeLetter(r, sender, packet.location.stateName, dc, followUpEnabled ? kind : "first")]));
+  }, [packet, sender, kind, followUpEnabled]);
 
   const emailRecipients = packet?.recipients.filter((r) => channelFor(r) === "email") ?? [];
   const printRecipients = packet?.recipients.filter((r) => channelFor(r) === "print") ?? [];
@@ -96,6 +97,25 @@ export default function Writer() {
   return (
     <section className="writer">
       <form className="form" onSubmit={submit}>
+        {followUpEnabled && (
+          <fieldset className="kind">
+            <legend>Which letter?</legend>
+            <label>
+              <input type="radio" name="kind" checked={kind === "first"} onChange={() => setKind("first")} />
+              <span>
+                <strong>First letter.</strong> Asks for the freeze, the ban on recursive self-improvement and caps on
+                data centers.
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="kind" checked={kind === "follow-up"} onChange={() => setKind("follow-up")} />
+              <span>
+                <strong>Follow-up letter.</strong> For people who already wrote once: specific steps each office can
+                take, such as tracking AI chips, protecting whistleblowers and conditions on new data centers.
+              </span>
+            </label>
+          </fieldset>
+        )}
         <h2>Your details</h2>
         <p className="note">Letters are signed with these. Use the address where you are registered to vote.</p>
         {field("fullName", "Full name", { autoComplete: "name" })}

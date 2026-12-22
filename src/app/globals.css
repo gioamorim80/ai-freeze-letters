@@ -92,3 +92,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .sign-off { break-inside: avoid; page-break-inside: avoid; }
   .signature-space { height: 36pt; }
 }
+
+.kind { border: none; border-top: 1px solid var(--rule); padding: 14px 0 0; margin: 0 0 20px; min-width: 0; }
+.kind legend { font-family: var(--serif); font-size: 20px; padding: 0; margin-bottom: 8px; }
+.kind label { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; font-size: 15px; cursor: pointer; }
+.kind input { margin-top: 4px; accent-color: var(--accent); }

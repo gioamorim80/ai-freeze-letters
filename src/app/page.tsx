@@ -1,3 +1,4 @@
+import { flags } from "@/shared";
 import Writer from "./writer";
 
 /** Landing page: what this is, then the writer. */
@@ -34,7 +35,7 @@ export default function Home() {
           Opposition Tracker. Data built on the date in the project manifest.
         </p>
       </section>
-      <Writer />
+      <Writer followUpEnabled={flags.followUpLetter()} />
     </main>
   );
 }
