@@ -30,4 +30,6 @@ Adapting this to another country? See [docs/FORKING.md](docs/FORKING.md).
 
 ## Data credits
 
-[congress-legislators](https://github.com/unitedstates/congress-legislators), [Open States](https://github.com/openstates/people), [US Census Geocoder](https://geocoding.geo.census.gov/), [Global Data Center Map](https://github.com/ringmast4r/global-data-center-map), [Data Center Opposition Tracker](https://github.com/Georgeingebretsen/datacenter-opposition-tracker) by Cam Acosta and George Ingebretsen (data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); we keep only local, named projects that are still going ahead).
+[congress-legislators](https://github.com/unitedstates/congress-legislators), [Open States](https://github.com/openstates/people), [US Census Geocoder](https://geocoding.geo.census.gov/), Data centers (c) Ringmast4r - [Global-Data-Center-Map](https://github.com/Ringmast4r/Global-Data-Center-Map), [Data Center Opposition Tracker](https://github.com/Georgeingebretsen/datacenter-opposition-tracker) by Cam Acosta and George Ingebretsen (data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); we keep only local, named projects that are still going ahead).
+
+This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau. The app is not affiliated with or endorsed by any government office or by the projects whose data it uses.
