@@ -64,3 +64,36 @@ describe("composeLetter", () => {
     expect(l.greeting).toBe("Dear Senator Someone,");
   });
 });
+
+describe("follow-up letter", () => {
+  it("for every group, lists specific steps and restates that the freeze still stands", () => {
+    for (const g of groups) {
+      for (let i = 0; i < 10; i++) {
+        const text = letterAsText(composeLetter(recipient(g, `f${i}`), sender, "New Jersey", null, "follow-up"));
+        expect(text).toMatch(/do not replace, the immediate freeze/);
+        expect(text).toMatch(/recursive self-improvement/);
+        expect(text).not.toBe(letterAsText(composeLetter(recipient(g, `f${i}`), sender, "New Jersey", null)));
+      }
+    }
+  });
+
+  it("asks each kind of office for steps it can take", () => {
+    const text = (g: LetterRecipient["group"]) =>
+      letterAsText(composeLetter(recipient(g), sender, "New Jersey", null, "follow-up"));
+    expect(text("federal")).toMatch(/Chip Security Act/);
+    expect(text("state")).toMatch(/data centers/);
+    expect(text("local")).toMatch(/public hearing/);
+    expect(text("international")).toMatch(/IAEA/);
+  });
+
+  it("adds the local data center paragraph only when sites are within the radius", () => {
+    const withDc = composeLetter(recipient("state"), sender, "New Jersey", dc, "follow-up");
+    const without = composeLetter(recipient("state"), sender, "New Jersey", null, "follow-up");
+    expect(withDc.paragraphs.length).toBe(without.paragraphs.length + 1);
+  });
+
+  it("defaults to the first letter when no kind is given", () => {
+    const text = letterAsText(composeLetter(recipient("federal"), sender, "New Jersey", null));
+    expect(text).not.toMatch(/second letter|wrote to you recently/);
+  });
+});
