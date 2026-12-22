@@ -1,5 +1,6 @@
 import { dataUpdatedOn } from "@/modules/officials-directory";
 import { flags, formatLongDate } from "@/shared";
+import WhyThisMatters from "./why-this-matters";
 import Writer from "./writer";
 
 /** Landing page: what this is, then the writer. */
@@ -24,6 +25,7 @@ export default function Home() {
           get a printed letter you sign and mail.
         </p>
       </header>
+      {flags.whyThisMatters() && <WhyThisMatters />}
       <section className="privacy" aria-label="Privacy">
         <h2>We don&apos;t collect your data</h2>
         <p>
